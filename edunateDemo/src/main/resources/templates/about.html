@@ -1,10 +1,142 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | My Website</title>
+
+    <!-- Shared Navbar CSS -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        /* Hero Section */
+        .about-hero {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .about-hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .about-hero p {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        /* About Content */
+        .about-content {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .about-content h2 {
+            color: #5b55d6;
+            margin-bottom: 15px;
+        }
+
+        .about-content p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        /* Button */
+        .about-button {
+            display: inline-block;
+            background: #5b55d6;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .about-button:hover {
+            background: #443db5;
+        }
+
+        /* Footer */
+        .about-footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .about-hero h1 {
+                font-size: 30px;
+            }
+
+            .about-content {
+                margin: 20px;
+                padding: 25px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-$END$
+
+<!-- Reusable Navbar -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<!-- Hero Section -->
+<section class="about-hero">
+    <h1>About Us</h1>
+    <p>Learn more about our website and our journey.</p>
+</section>
+
+<!-- About Content -->
+<main>
+    <section class="about-content">
+
+        <h2>Who We Are</h2>
+
+        <p>
+            Welcome to My Website! This website is created as a
+            learning project using HTML, CSS, Java and Spring Boot.
+        </p>
+
+        <h2>Our Mission</h2>
+
+        <p>
+            Our mission is to build simple, useful and user-friendly
+            web applications while learning modern web development
+            technologies.
+        </p>
+
+        <h2>Technologies We Use</h2>
+
+        <p>
+            HTML, CSS, Java, Spring Boot and Thymeleaf.
+        </p>
+
+        <a th:href="@{/}" class="about-button">
+            Back to Home
+        </a>
+
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="about-footer">
+    <p>&copy; 2026 My Website. All rights reserved.</p>
+</footer>
+
 </body>
 </html>

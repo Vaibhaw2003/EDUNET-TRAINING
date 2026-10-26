@@ -1,10 +1,177 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Home | My Website</title>
+
+    <!-- Shared CSS: Navbar and common styles -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+            padding: 90px 20px;
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        /* Button */
+        .button {
+            display: inline-block;
+            background: white;
+            color: #5b55d6;
+            padding: 13px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .button:hover {
+            background: #f1c40f;
+            color: #222;
+        }
+
+        /* Features Section */
+        .features {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .features > h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #5b55d6;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        .home-footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 50px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 700px) {
+            .hero {
+                padding: 65px 20px;
+            }
+
+            .hero h2 {
+                font-size: 30px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
+
 <body>
-$END$
+
+<!-- Reusable Navbar -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<!-- Welcome Section -->
+<main>
+    <section class="hero">
+        <h2>Welcome to the Home Page!</h2>
+
+        <p>
+            Hello, Vaibhaw Singh!<br>
+            Welcome to my first Spring Boot website.
+        </p>
+
+        <a th:href="@{/about}" class="button">Learn More</a>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2>What We Offer</h2>
+
+        <div class="cards">
+
+            <article class="card">
+                <h3>HTML &amp; CSS</h3>
+                <p>
+                    Create beautiful, responsive and user-friendly
+                    web pages with modern designs.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Java</h3>
+                <p>
+                    Learn Java programming and build reliable
+                    backend applications.
+                </p>
+            </article>
+
+            <article class="card">
+                <h3>Spring Boot</h3>
+                <p>
+                    Develop web applications and REST APIs
+                    using the Spring Boot framework.
+                </p>
+            </article>
+
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="home-footer">
+    <p>&copy; 2026 My Website. All rights reserved.</p>
+</footer>
+
 </body>
 </html>
